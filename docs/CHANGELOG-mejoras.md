@@ -8,7 +8,7 @@ El prototipo estático pasó a una SPA con Vite y React. No hay backend.
 - **Estado** en `src/state.jsx`, persistido en `localStorage` (`src/storage.js`). La navegación es por estado, no por el enrutador del navegador.
 - **Reglas** en `src/rules/requisitos.js`. A partir del tipo de proyecto y de la ficha arman la lista de documentos, cada uno con una razón. El cálculo estructural sigue el espíritu de la OGUC art. 5.1.7 (no se pide en obra menor; bajo 100 m² se exime, salvo 2 o más pisos u hormigón, acero o mixta: eso último está marcado como simplificado). El certificado de la Encuesta de Edificación INE y el certificado SEIM son documentos ordinarios. El IMIV aparece solo si el resultado del SEIM se marca como «Exige IMIV».
 - **Revisión simulada** en `src/revision.js`: cerca de 80 % aprobado. No lee el archivo.
-- **Publicación**: `.github/workflows/pages.yml` compila y despliega `dist` en GitHub Pages con base `/expedita/`.
+- **Publicación**: `.github/workflows/pages.yml` compila y despliega `dist` en GitHub Pages con base `/expedita/`. El origen de Pages es GitHub Actions.
 
 El detalle de las mejoras M-01 a M-13 del prototipo estático queda abajo como antecedente. Esa interfaz ya no es la que se ejecuta.
 
