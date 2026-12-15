@@ -1,5 +1,21 @@
 # Changelog de mejoras — Expedita
 
+## Aplicación React (diciembre 2026)
+
+El prototipo estático pasó a una SPA con Vite y React. No hay backend.
+
+- **Pantallas** en `src/screens/`: ingreso con perfiles Arquitecto y Propietario, expedientes, nuevo expediente, ficha, requisitos, análisis, reporte y vista del propietario.
+- **Estado** en `src/state.jsx`, persistido en `localStorage` (`src/storage.js`). La navegación es por estado, no por el enrutador del navegador.
+- **Reglas** en `src/rules/requisitos.js`. A partir del tipo de proyecto y de la ficha arman la lista de documentos, cada uno con una razón. El cálculo estructural sigue el espíritu de la OGUC art. 5.1.7 (no se pide en obra menor; bajo 100 m² se exime, salvo 2 o más pisos u hormigón, acero o mixta: eso último está marcado como simplificado). El certificado de la Encuesta de Edificación INE y el certificado SEIM son documentos ordinarios. El IMIV aparece solo si el resultado del SEIM se marca como «Exige IMIV».
+- **Revisión simulada** en `src/revision.js`: cerca de 80 % aprobado. No lee el archivo.
+- **Publicación**: `.github/workflows/pages.yml` compila y despliega `dist` en GitHub Pages con base `/expedita/`.
+
+El detalle de las mejoras M-01 a M-13 del prototipo estático queda abajo como antecedente. Esa interfaz ya no es la que se ejecuta.
+
+---
+
+## Prototipo estático (antecedente)
+
 Mejoras del prototipo estático (`index.html`, `app.js`, `styles.css`) respecto de la versión «Antes» en `master`. Cada ítem se puede mapear a una observación O-xx del documento base o, cuando no hay observación equivalente, a la historia de usuario que atiende.
 
 La lógica de estado de `findings()` no cambió: RN-01 (adosamiento), RN-02 (condominio), RN-03 (INE o SEIM, sin reemplazo) y RC-01 (formato y EETT) siguen decidiendo *Listo*, *Pendiente* o *No aplica* con las mismas condiciones. Siguen vigentes la invalidación reactiva, el escape de HTML, los descargos de alcance y el caso demo (3 pendientes, 1 listo, 1 que no aplica, recomendación «No ingresar todavía»).
