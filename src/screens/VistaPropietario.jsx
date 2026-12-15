@@ -19,7 +19,7 @@ function estadoDe(proyecto) {
   const evaluacion = evaluarExpediente(proyecto);
   if (!evaluacion.analizado) return { tipo: "na", texto: "En preparación" };
   if (evaluacion.apto) return { tipo: "ok", texto: "Apto para ingresar" };
-  return { tipo: "pendiente", texto: "No apto" };
+  return { tipo: "pendiente", texto: "No apto para ingresar a la DOM" };
 }
 
 export default function VistaPropietario() {
@@ -45,7 +45,8 @@ export default function VistaPropietario() {
         </header>
         <div className={evaluacion.apto ? "alerta ok" : evaluacion.analizado ? "alerta" : "alerta neutral"}>
           <p className="kicker">Estado</p>
-          <h2>{evaluacion.analizado ? (evaluacion.apto ? "Apto para ingresar a la DOM" : "No apto") : "En preparación"}</h2>
+          <h2>{evaluacion.analizado ? (evaluacion.apto ? "Apto para ingresar a la DOM" : "No apto para ingresar a la DOM") : "En preparación"}</h2>
+          {evaluacion.analizado && !evaluacion.apto ? <p>Faltan documentos o hay documentos observados. Corrígelos y vuelve a analizar.</p> : null}
           <p>Esta vista es de consulta. El arquitecto es quien adjunta documentos y vuelve a analizar. Expedita no asegura la aprobación de la DOM.</p>
         </div>
         <h2 className="sub">Lo que falta</h2>

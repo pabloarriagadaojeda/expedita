@@ -45,14 +45,14 @@ export function Opciones({ label, value, options, onChange }) {
   );
 }
 
-export function Casilla({ label, hint, checked, onChange }) {
+export function Casilla({ label, hint, checked, onChange, disabled }) {
   return (
-    <label className="switch">
+    <label className={`switch${disabled ? " is-disabled" : ""}`}>
       <span>
         <strong>{label}</strong>
         {hint ? <small>{hint}</small> : null}
       </span>
-      <input type="checkbox" checked={Boolean(checked)} onChange={(event) => onChange(event.target.checked)} />
+      <input type="checkbox" checked={Boolean(checked)} disabled={disabled} onChange={(event) => onChange(event.target.checked)} />
     </label>
   );
 }

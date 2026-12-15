@@ -77,7 +77,8 @@ export default function Reporte() {
             ) : (
               <div className="alerta">
                 <p className="kicker">Resultado</p>
-                <h2>No apto</h2>
+                <h2>No apto para ingresar a la DOM</h2>
+                <p>Faltan documentos o hay documentos observados. Corrígelos y vuelve a analizar.</p>
                 <p>
                   {evaluacion.faltan.length} sin documento, {evaluacion.observados.length} {evaluacion.observados.length === 1 ? "observado" : "observados"}
                   {evaluacion.sinRevisar.length ? `, ${evaluacion.sinRevisar.length} sin revisión vigente` : ""}.

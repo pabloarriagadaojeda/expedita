@@ -38,8 +38,9 @@ export default function Analisis() {
     alerta = (
       <div className="alerta">
         <p className="kicker">Resultado</p>
-        <h2>No apto</h2>
-        <p>{partes.join(", ")}. Puedes reemplazar un documento observado y analizarlo de nuevo. Expedita no asegura la aprobación de la DOM.</p>
+        <h2>No apto para ingresar a la DOM</h2>
+        <p>Faltan documentos o hay documentos observados. Corrígelos y vuelve a analizar.</p>
+        <p>{partes.join(", ")}. Expedita no asegura la aprobación de la DOM.</p>
       </div>
     );
   }

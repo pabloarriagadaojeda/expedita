@@ -189,6 +189,43 @@ textarea { min-height: 72px; resize: vertical; line-height: 1.4; }
   color: white;
   border-color: var(--navy);
 }
+.perfiles { display: flex; gap: 8px; margin-top: 8px; }
+.perfil-btn {
+  flex: 1;
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #9dcfb8;
+  background: white;
+  color: var(--green-d);
+  font-weight: 800;
+  cursor: pointer;
+}
+.perfil-btn[aria-pressed="true"] {
+  background: var(--green);
+  border-color: var(--green-d);
+  color: white;
+}
+.perfil-check { font-size: 18px; line-height: 1; }
+.perfil-btn small { font-size: 12px; font-weight: 800; }
+select {
+  width: 100%;
+  margin-top: 6px;
+  min-height: 44px;
+  border: 1px solid #d5e0db;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: white;
+  color: var(--ink);
+  font-size: 16px;
+}
+.switch.is-disabled { opacity: 0.72; }
+.switch.is-disabled input { cursor: not-allowed; }
 .switch {
   display: flex;
   justify-content: space-between;

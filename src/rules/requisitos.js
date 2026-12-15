@@ -45,7 +45,7 @@ export const DESTINOS = [
 ];
 
 export const RESULTADOS_SEIM = [
-  { id: "sin_indicar", nombre: "Aún no indicado" },
+  { id: "sin_indicar", nombre: "Aún no lo tengo" },
   { id: "sin_imiv", nombre: "No exige IMIV" },
   { id: "requiere_imiv", nombre: "Exige IMIV" },
 ];

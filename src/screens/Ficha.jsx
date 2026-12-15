@@ -50,6 +50,9 @@ function validar(form, tipo) {
   if (!(Number(form.pisos) >= 1)) errors.pisos = "Indica al menos un piso.";
   if (!form.materialidad) errors.materialidad = "Elige la materialidad.";
   if (!form.destino) errors.destino = "Elige el destino.";
+  if (form.viviendaSocial && form.destino !== "vivienda") {
+    errors.destino = "La vivienda social solo puede tener destino vivienda.";
+  }
   return errors;
 }
 
@@ -74,6 +77,8 @@ export default function Ficha() {
 
   function cambiar(parcial) {
     const next = { ...form, ...parcial };
+    if (parcial.viviendaSocial) next.destino = "vivienda";
+    if (parcial.destino && parcial.destino !== "vivienda") next.viviendaSocial = false;
     setForm(next);
     actualizarFicha(normalizar(next));
   }
@@ -126,16 +131,28 @@ export default function Ficha() {
           <input id="pisos" inputMode="numeric" min="1" value={form.pisos} onChange={(event) => cambiar({ pisos: event.target.value })} />
         </Campo>
         <Opciones label="Materialidad" value={form.materialidad} options={MATERIALIDADES} onChange={(materialidad) => cambiar({ materialidad })} />
-        <Opciones label="Destino" value={form.destino} options={DESTINOS} onChange={(destino) => cambiar({ destino })} />
-        <Casilla label="Vivienda social" hint="Si está marcada, el expediente pide la acreditación correspondiente." checked={form.viviendaSocial} onChange={(viviendaSocial) => cambiar({ viviendaSocial })} />
-        <Casilla label="Condominio" hint="Si está marcado, el expediente pide la autorización de copropietarios." checked={form.condominio} onChange={(condominio) => cambiar({ condominio })} />
         <Opciones
-          label="Resultado del certificado SEIM"
-          value={form.seimResultado}
-          options={RESULTADOS_SEIM}
-          onChange={(seimResultado) => cambiar({ seimResultado })}
+          label="Destino"
+          value={form.destino}
+          options={form.viviendaSocial ? DESTINOS.filter((item) => item.id === "vivienda") : DESTINOS}
+          onChange={(destino) => cambiar({ destino })}
         />
-        <p className="hint wide">El certificado SEIM es un documento más del expediente. Si marcas que exige IMIV, ese informe se agrega a la lista.</p>
+        {form.viviendaSocial ? <p className="hint wide">La vivienda social solo corresponde al destino vivienda. Los otros destinos quedan fuera.</p> : null}
+        <Casilla
+          label="Es vivienda social (aplica al permiso de ampliación de vivienda social)"
+          hint={form.destino === "vivienda" ? "Si está marcada, el expediente pide la acreditación de vivienda social." : "Solo puedes marcarla si el destino es vivienda. No aplica a equipamiento ni a otro destino."}
+          checked={form.viviendaSocial}
+          disabled={form.destino !== "vivienda"}
+          onChange={(viviendaSocial) => cambiar({ viviendaSocial })}
+        />
+        <Casilla label="Condominio" hint="Si está marcado, el expediente pide la autorización de copropietarios." checked={form.condominio} onChange={(condominio) => cambiar({ condominio })} />
+        <Campo id="seim" label="Resultado del certificado SEIM" hint="El SEIM indica si el proyecto debe presentar un IMIV. Si dice que lo exige, se agrega a los requisitos.">
+          <select id="seim" value={form.seimResultado} onChange={(event) => cambiar({ seimResultado: event.target.value })}>
+            {RESULTADOS_SEIM.map((item) => (
+              <option key={item.id} value={item.id}>{item.nombre}</option>
+            ))}
+          </select>
+        </Campo>
         {aviso ? <p className="aviso wide">{aviso}</p> : null}
         <div className="fila-botones wide">
           <button type="submit" className="btn btn-primary">Guardar y ver requisitos</button>

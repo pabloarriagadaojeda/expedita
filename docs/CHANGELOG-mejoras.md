@@ -1,5 +1,12 @@
 # Changelog de mejoras — Expedita
 
+## Ajustes tras prueba con usuarios (P1–P5)
+
+- **P4.** En Entrar, el perfil elegido se ve con fondo verde, un visto y la palabra «Seleccionado». El otro queda solo con borde. Los botones siguen en `aria-pressed` y miden al menos 44 px.
+- **P5.** «No apto» pasa a «No apto para ingresar a la DOM» en el análisis, el reporte de estado y la vista del propietario. Debajo: «Faltan documentos o hay documentos observados. Corrígelos y vuelve a analizar.»
+- **P2.** Si se marca vivienda social, el destino queda solo en vivienda y se explica en la ficha. Si el destino no es vivienda, la casilla se desactiva. La etiqueta es «Es vivienda social (aplica al permiso de ampliación de vivienda social)».
+- **P3.** El resultado del certificado SEIM es una lista: «Aún no lo tengo», «No exige IMIV» y «Exige IMIV», con el texto «El SEIM indica si el proyecto debe presentar un IMIV. Si dice que lo exige, se agrega a los requisitos.»
+
 ## Aplicación React (diciembre 2026)
 
 El prototipo estático pasó a una SPA con Vite y React. No hay backend.

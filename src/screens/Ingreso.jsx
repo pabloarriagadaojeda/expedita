@@ -55,12 +55,17 @@ export default function Ingreso() {
       </div>
       <form className="tarjeta" onSubmit={enviar}>
         <h2>Entrar</h2>
-        <div className="choices" role="group" aria-label="Perfil">
-          {PERFILES.map((item) => (
-            <button key={item.id} type="button" aria-pressed={rol === item.id} onClick={() => elegir(item.id)}>
-              {item.nombre}
-            </button>
-          ))}
+        <div className="perfiles" role="group" aria-label="Perfil">
+          {PERFILES.map((item) => {
+            const seleccionado = rol === item.id;
+            return (
+              <button key={item.id} type="button" className="perfil-btn" aria-pressed={seleccionado} onClick={() => elegir(item.id)}>
+                {seleccionado ? <span className="perfil-check" aria-hidden="true">✓</span> : null}
+                <span>{item.nombre}</span>
+                {seleccionado ? <small>Seleccionado</small> : null}
+              </button>
+            );
+          })}
         </div>
         <p className="hint">{perfil.texto}</p>
         <label>

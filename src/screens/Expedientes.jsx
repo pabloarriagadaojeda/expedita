@@ -6,7 +6,7 @@ function resumen(proyecto) {
   const evaluacion = evaluarExpediente(proyecto);
   if (!evaluacion.analizado) return { tipo: "na", texto: "En preparación" };
   if (evaluacion.apto) return { tipo: "ok", texto: "Apto para ingresar" };
-  return { tipo: "pendiente", texto: "No apto" };
+  return { tipo: "pendiente", texto: "No apto para ingresar a la DOM" };
 }
 
 export default function Expedientes() {
